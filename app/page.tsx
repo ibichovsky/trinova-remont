@@ -1,4 +1,5 @@
 import { HeroScene } from "./HeroScene";
+import { MotionOrchestrator } from "./MotionOrchestrator";
 import { Logo } from "@/src/components/Logo";
 import { business } from "@/src/config/business";
 import { contacts, createWhatsAppLink } from "@/src/config/contacts";
@@ -119,30 +120,46 @@ const estimateMessage =
 export default function Home() {
   return (
     <main>
+      <MotionOrchestrator />
       <HeroScene />
 
-      <section className="section section--light" id="services">
+      <div className="space-threshold space-threshold--light" aria-hidden="true">
+        <span />
+      </div>
+
+      <section className="spatial-section services" id="services">
+        <div className="section-plan section-plan--light" aria-hidden="true" />
+        <div className="zone-index" aria-hidden="true">
+          02 · Состав пространства
+        </div>
         <div className="wrap">
-          <div className="section-heading section-heading--split">
+          <div className="section-heading section-heading--split" data-reveal>
             <div>
-              <p className="eyebrow">Что делаем</p>
-              <h2>Весь комплекс — в одной последовательности</h2>
+              <p className="zone-label">
+                <span>02</span>
+                Что входит
+              </p>
+              <h2>Одна команда собирает квартиру целиком</h2>
             </div>
             <p>
-              Собираем отделку, монтаж и финальные бытовые работы в один
-              понятный процесс. Состав работ определяем под конкретную квартиру.
+              Отделка, монтаж и финальные бытовые работы выстроены в одной
+              последовательности. Состав работ определяем под конкретную
+              квартиру — без неподтверждённых услуг.
             </p>
           </div>
 
           <div className="services-grid">
             {services.map((service) => (
-              <article className="service-card" key={service.number}>
-                <div className="service-card__top">
-                  <span>{service.number}</span>
-                  <i aria-hidden="true">↗</i>
+              <article
+                className="service-card"
+                key={service.number}
+                data-reveal
+              >
+                <span className="service-card__number">{service.number}</span>
+                <div className="service-card__body">
+                  <h3>{service.title}</h3>
+                  <p>{service.text}</p>
                 </div>
-                <h3>{service.title}</h3>
-                <p>{service.text}</p>
                 <div className="tag-list">
                   {service.tags.map((tag) => (
                     <span key={tag}>{tag}</span>
@@ -154,62 +171,167 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--dark process" id="process">
+      <div className="space-threshold space-threshold--dark" aria-hidden="true">
+        <span />
+      </div>
+
+      <section className="spatial-section process" id="process">
+        <div className="process__light" aria-hidden="true" />
+        <div className="section-plan section-plan--dark" aria-hidden="true" />
+        <div className="zone-index zone-index--dark" aria-hidden="true">
+          03 · Маршрут ремонта
+        </div>
         <div className="wrap">
-          <div className="section-heading section-heading--split section-heading--dark">
+          <div
+            className="section-heading section-heading--split section-heading--dark"
+            data-reveal
+          >
             <div>
-              <p className="eyebrow eyebrow--light">Понятный процесс</p>
-              <h2>От первого разговора до готовой квартиры</h2>
+              <p className="zone-label zone-label--dark">
+                <span>03</span>
+                Понятный процесс
+              </p>
+              <h2>Движение от задачи к готовому жилью</h2>
             </div>
             <p>
-              Не перекладываем на клиента координацию разных исполнителей.
-              Последовательно ведём объект и держим в фокусе общий результат.
+              Клиенту не нужно соединять отдельных мастеров в один процесс.
+              Ведём объект последовательно и заранее согласовываем изменения.
             </p>
           </div>
 
-          <div className="process-list">
-            {process.map((step) => (
-              <article className="process-step" key={step.number}>
-                <span className="process-step__number">{step.number}</span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-                <span className="process-step__line" aria-hidden="true" />
-              </article>
-            ))}
+          <div className="process-layout">
+            <div className="process-corridor" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+              <span />
+            </div>
+            <div className="process-list">
+              {process.map((step) => (
+                <article className="process-step" key={step.number} data-reveal>
+                  <span>{step.number}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="section section--warm" id="benefits">
+      <div className="space-threshold space-threshold--light" aria-hidden="true">
+        <span />
+      </div>
+
+      <section className="spatial-section cost" id="cost">
+        <div className="section-plan section-plan--light" aria-hidden="true" />
+        <div className="zone-index" aria-hidden="true">
+          04 · Ориентир по стоимости
+        </div>
         <div className="wrap">
-          <div className="section-heading section-heading--split">
-            <div>
-              <p className="eyebrow">Почему TRINOVA</p>
-              <h2>Спокойная работа. Комплексный результат.</h2>
+          <div className="cost__layout">
+            <div className="cost__intro" data-reveal>
+              <p className="zone-label">
+                <span>04</span>
+                Стоимость
+              </p>
+              <h2>Рассчитаем по вашей квартире и задачам</h2>
+              <p>
+                Итог зависит от площади, состояния white box, состава работ,
+                выбранных материалов, мебели и техники. Поэтому не называем
+                усреднённую цифру без исходных данных.
+              </p>
+              <div className="cost__actions">
+                <a
+                  className="button button--ink"
+                  href={createWhatsAppLink(estimateMessage)}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Обсудить расчёт
+                </a>
+                <a className="quiet-link quiet-link--ink" href={contacts.phoneHref}>
+                  {contacts.phone}
+                </a>
+              </div>
             </div>
-            <p>
-              Мы — небольшая слаженная команда. Берём на себя практическую
-              сторону ремонта и помогаем пройти путь без лишней координации.
-            </p>
+
+            <div className="estimate-card" data-reveal>
+              <div className="estimate-card__head">
+                <span>Для предварительной оценки</span>
+                <Logo variant="dark" mode="compact" />
+              </div>
+              <ol>
+                <li>
+                  <span>01</span>
+                  <div>
+                    <h3>Площадь и адрес</h3>
+                    <p>Город, площадь квартиры и планировка.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>02</span>
+                  <div>
+                    <h3>Состояние white box</h3>
+                    <p>Фотографии или короткое видео текущего состояния.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>03</span>
+                  <div>
+                    <h3>Желаемый результат</h3>
+                    <p>Что нужно установить, собрать и подключить.</p>
+                  </div>
+                </li>
+              </ol>
+              <p className="estimate-card__note">
+                После знакомства уточним детали и предложим понятный следующий
+                шаг.
+              </p>
+            </div>
           </div>
 
-          <div className="benefits-grid">
-            {benefits.map((benefit) => (
-              <article className="benefit-card" key={benefit.number}>
-                <span>{benefit.number}</span>
-                <h3>{benefit.title}</h3>
-                <p>{benefit.text}</p>
-              </article>
-            ))}
+          <div className="principles">
+            <div className="principles__heading" data-reveal>
+              <p className="zone-label">
+                <span>04.1</span>
+                Принципы работы
+              </p>
+              <h2>Спокойная работа.<br />Комплексный результат.</h2>
+            </div>
+            <div className="principles__grid">
+              {benefits.map((benefit) => (
+                <article className="principle-card" key={benefit.number} data-reveal>
+                  <span>{benefit.number}</span>
+                  <h3>{benefit.title}</h3>
+                  <p>{benefit.text}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="section section--dark portfolio" id="portfolio">
+      <div className="space-threshold space-threshold--dark" aria-hidden="true">
+        <span />
+      </div>
+
+      <section className="spatial-section portfolio" id="portfolio">
+        <div className="portfolio__glow" aria-hidden="true" />
+        <div className="section-plan section-plan--dark" aria-hidden="true" />
+        <div className="zone-index zone-index--dark" aria-hidden="true">
+          05 · Объекты
+        </div>
         <div className="wrap">
-          <div className="section-heading section-heading--split section-heading--dark">
+          <div
+            className="section-heading section-heading--split section-heading--dark"
+            data-reveal
+          >
             <div>
-              <p className="eyebrow eyebrow--light">Портфолио</p>
+              <p className="zone-label zone-label--dark">
+                <span>05</span>
+                Портфолио
+              </p>
               <h2>Объекты TRINOVA</h2>
             </div>
             <p>
@@ -219,12 +341,12 @@ export default function Home() {
             </p>
           </div>
 
-          <article className="future-case">
+          <article className="future-case" data-reveal>
             <div className="future-case__visuals">
               {["Фотографии до", "Процесс работ", "Фотографии после"].map(
                 (label, index) => (
                   <div className="case-frame" key={label}>
-                    <div className={`case-drawing case-drawing--${index + 1}`}>
+                    <div className={`case-plan case-plan--${index + 1}`}>
                       <span />
                       <span />
                       <span />
@@ -241,7 +363,10 @@ export default function Home() {
 
             <div className="future-case__info">
               <div>
-                <p className="eyebrow eyebrow--light">Первый кейс</p>
+                <p className="zone-label zone-label--dark">
+                  <span>01</span>
+                  Первый кейс
+                </p>
                 <h3>Скоро покажем объект подробно</h3>
                 <p>
                   Не выдаём нейтральные визуализации за выполненные работы.
@@ -262,88 +387,28 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--light cost" id="cost">
-        <div className="wrap cost__layout">
-          <div className="cost__intro">
-            <p className="eyebrow">Стоимость</p>
-            <h2>Рассчитаем по вашей квартире и задачам</h2>
-            <p>
-              Итог зависит от площади, состояния white box, состава работ,
-              выбранных материалов, мебели и техники. Поэтому не называем
-              усреднённую цифру без исходных данных.
-            </p>
-            <div className="cost__actions">
-              <a
-                className="button button--dark"
-                href={createWhatsAppLink(estimateMessage)}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Обсудить расчёт
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a className="text-link text-link--dark" href={contacts.phoneHref}>
-                {contacts.phone}
-              </a>
-            </div>
-          </div>
-
-          <div className="estimate-card">
-            <div className="estimate-card__head">
-              <span>Для предварительной оценки</span>
-              <i aria-hidden="true">TN</i>
-            </div>
-            <ol>
-              <li>
-                <span>01</span>
-                <div>
-                  <h3>Площадь и адрес</h3>
-                  <p>Город, площадь квартиры и планировка.</p>
-                </div>
-              </li>
-              <li>
-                <span>02</span>
-                <div>
-                  <h3>Состояние white box</h3>
-                  <p>Фотографии или короткое видео текущего состояния.</p>
-                </div>
-              </li>
-              <li>
-                <span>03</span>
-                <div>
-                  <h3>Желаемый результат</h3>
-                  <p>Что нужно установить, собрать и подключить.</p>
-                </div>
-              </li>
-            </ol>
-            <p className="estimate-card__note">
-              После знакомства уточним детали и предложим понятный следующий
-              шаг.
-            </p>
-          </div>
-        </div>
-      </section>
-
       <section className="final-cta">
-        <div className="final-cta__lines" aria-hidden="true">
+        <div className="final-cta__portal" aria-hidden="true">
           <span />
           <span />
           <span />
         </div>
-        <div className="wrap final-cta__content">
-          <p className="eyebrow eyebrow--light">{business.region}</p>
+        <div className="wrap final-cta__content" data-reveal>
+          <p className="zone-label zone-label--dark">
+            <span>06</span>
+            {business.region}
+          </p>
           <h2>Обсудим пространство, в которое хочется заехать жить</h2>
           <p>
             Расскажите о квартире и задачах. Зададим уточняющие вопросы и
             сориентируем по дальнейшим шагам.
           </p>
           <div className="final-cta__actions">
-            <a className="button button--accent" href={contacts.phoneHref}>
+            <a className="button button--primary" href={contacts.phoneHref}>
               Позвонить
-              <span aria-hidden="true">↗</span>
             </a>
             <a
-              className="button button--ghost"
+              className="button button--outline"
               href={createWhatsAppLink(estimateMessage)}
               target="_blank"
               rel="noreferrer"
@@ -357,24 +422,19 @@ export default function Home() {
       <footer className="footer">
         <div className="wrap footer__main">
           <div>
-            <Logo variant="light" />
-            <p>{business.slogan}</p>
+            <Logo variant="light" mode="full" />
           </div>
-          <div className="footer__links">
-            <a href="#services">Услуги</a>
+          <nav className="footer__links" aria-label="Навигация в подвале">
+            <a href="#services">Что входит</a>
             <a href="#process">Процесс</a>
-            <a href="#portfolio">Объекты</a>
             <a href="#cost">Стоимость</a>
-          </div>
+            <a href="#portfolio">Объекты</a>
+          </nav>
           <div className="footer__contacts">
             <span>Связаться</span>
             <a href={contacts.phoneHref}>{contacts.phone}</a>
-            <a
-              href={contacts.whatsapp}
-              target="_blank"
-              rel="noreferrer"
-            >
-              WhatsApp ↗
+            <a href={contacts.whatsapp} target="_blank" rel="noreferrer">
+              WhatsApp
             </a>
           </div>
         </div>
