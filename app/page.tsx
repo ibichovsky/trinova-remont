@@ -1,169 +1,226 @@
 import { HeroScene } from "./HeroScene";
+import type { CSSProperties } from "react";
 import { MotionOrchestrator } from "./MotionOrchestrator";
+import { RepairStory } from "./RepairStory";
 import { Logo } from "@/src/components/Logo";
 import { business } from "@/src/config/business";
 import { contacts, createWhatsAppLink } from "@/src/config/contacts";
-
-const services = [
-  {
-    number: "01",
-    title: "Комплексный ремонт",
-    text: "Полный цикл чистовых и монтажных работ — от подготовленной квартиры до готового пространства.",
-    tags: ["Чистовая отделка", "Завершающие работы"],
-  },
-  {
-    number: "02",
-    title: "Двери и сантехника",
-    text: "Установка межкомнатных дверей и выполнение сантехнических работ в общей последовательности ремонта.",
-    tags: ["Межкомнатные двери", "Сантехника"],
-  },
-  {
-    number: "03",
-    title: "Кухня и техника",
-    text: "Установка и подключение кухни, а также подключение бытовой техники после завершения отделки.",
-    tags: ["Кухня", "Бытовая техника"],
-  },
-  {
-    number: "04",
-    title: "Мебель и хранение",
-    text: "Сборка мебели и гардеробных, чтобы квартира была готова к повседневной жизни.",
-    tags: ["Гардеробные", "Сборка мебели"],
-  },
-  {
-    number: "05",
-    title: "Материалы и комплектация",
-    text: "Помогаем с подбором материалов, мебели и практичной комплектации под согласованный бюджет.",
-    tags: ["Подбор", "Комплектация"],
-  },
-];
-
-const process = [
-  {
-    number: "01",
-    title: "Знакомимся с задачей",
-    text: "Обсуждаем квартиру, состав семьи, ожидания, приоритеты и ориентиры по бюджету.",
-  },
-  {
-    number: "02",
-    title: "Смотрим объект",
-    text: "Оцениваем состояние white box и уточняем фактический перечень необходимых работ.",
-  },
-  {
-    number: "03",
-    title: "Формируем смету",
-    text: "Фиксируем состав работ, обсуждаем материалы и предлагаем варианты комплектации.",
-  },
-  {
-    number: "04",
-    title: "Выполняем работы",
-    text: "Ведём отделку в понятной последовательности и заранее согласовываем изменения.",
-  },
-  {
-    number: "05",
-    title: "Собираем и подключаем",
-    text: "Устанавливаем двери, кухню, сантехнику, мебель и подключаем бытовую технику.",
-  },
-  {
-    number: "06",
-    title: "Передаём квартиру",
-    text: "Проверяем результат вместе — квартира готова к расстановке личных вещей и заезду.",
-  },
-];
-
-const benefits = [
-  {
-    number: "01",
-    title: "От white box до готового жилья",
-    text: "Берём квартиру после базовой подготовки и выполняем весь комплекс работ до полностью готового результата.",
-  },
-  {
-    number: "02",
-    title: "Одна команда",
-    text: "Клиенту не нужно искать и координировать отдельных мастеров.",
-  },
-  {
-    number: "03",
-    title: "Свои специалисты",
-    text: "Основные работы выполняют мастера, которые уже взаимодействуют друг с другом.",
-  },
-  {
-    number: "04",
-    title: "Понятная смета",
-    text: "Фиксируем перечень работ и согласовываем изменения до их выполнения.",
-  },
-  {
-    number: "05",
-    title: "Выгодная комплектация",
-    text: "Помогаем подобрать материалы и мебель на разумных условиях.",
-  },
-  {
-    number: "06",
-    title: "Подход под бюджет",
-    text: "Предлагаем практичный, оптимальный или индивидуальный вариант комплектации.",
-  },
-];
-
-const futureCaseDetails = [
-  "Площадь",
-  "Город",
-  "Сроки",
-  "Перечень работ",
-  "Материалы",
-  "Мебель",
-  "Итоговая стоимость",
-  "Отзыв клиента",
-];
+import { navigation } from "@/src/config/navigation";
+import { processSteps } from "@/src/config/process";
+import { pricingFactors } from "@/src/config/pricing";
+import {
+  futureCaseDetails,
+  futureCaseSlots,
+} from "@/src/config/portfolio";
+import {
+  materialOptions,
+  transformationSteps,
+} from "@/src/config/services";
+import { seo } from "@/src/config/seo";
 
 const estimateMessage =
-  "Здравствуйте! Хочу получить предварительный расчёт комплексного ремонта квартиры.";
+  "Здравствуйте! Хочу получить предварительную оценку комплексного ремонта квартиры.";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: business.name,
+  description: seo.description,
+  url: seo.fallbackOrigin,
+  telephone: contacts.phone,
+  areaServed: [
+    {
+      "@type": "City",
+      name: "Москва",
+    },
+    {
+      "@type": "City",
+      name: "Химки",
+    },
+  ],
+  slogan: business.slogan,
+  priceRange: "По индивидуальной смете",
+  serviceType: [
+    "Комплексный ремонт квартир",
+    "Чистовая отделка",
+    "Установка дверей",
+    "Сантехнические работы",
+    "Установка кухни",
+    "Сборка мебели",
+    "Подключение бытовой техники",
+  ],
+};
 
 export default function Home() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <MotionOrchestrator />
       <HeroScene />
 
-      <div className="space-threshold space-threshold--light" aria-hidden="true">
-        <span />
-      </div>
-
-      <section className="spatial-section services" id="services">
-        <div className="section-plan section-plan--light" aria-hidden="true" />
-        <div className="zone-index" aria-hidden="true">
-          02 · Состав пространства
-        </div>
+      <section className="transformation" aria-labelledby="transformation-title">
+        <div className="transformation__glow" aria-hidden="true" />
         <div className="wrap">
-          <div className="section-heading section-heading--split" data-reveal>
-            <div>
-              <p className="zone-label">
-                <span>02</span>
-                Что входит
-              </p>
-              <h2>Одна команда собирает квартиру целиком</h2>
-            </div>
+          <div className="section-intro section-intro--wide" data-reveal>
+            <p className="eyebrow">
+              <span>01</span>
+              От white box до готового жилья
+            </p>
+            <h2 id="transformation-title">
+              Не отдельные работы.
+              <span>Цельный результат.</span>
+            </h2>
             <p>
-              Отделка, монтаж и финальные бытовые работы выстроены в одной
-              последовательности. Состав работ определяем под конкретную
-              квартиру — без неподтверждённых услуг.
+              Квартира проходит один понятный маршрут — от подготовленной базы
+              до пространства, в котором всё установлено, собрано и
+              подключено.
             </p>
           </div>
 
-          <div className="services-grid">
-            {services.map((service) => (
+          <div className="transformation-track">
+            <div className="transformation-track__line" aria-hidden="true">
+              <span />
+            </div>
+            {transformationSteps.map((step, index) => (
+              <article className="transformation-step" key={step.key} data-reveal>
+                <div className={`mini-room mini-room--${step.key}`} aria-hidden="true">
+                  <span className="mini-room__floor" />
+                  <span className="mini-room__back" />
+                  <span className="mini-room__object" />
+                  <i>{String(index + 1).padStart(2, "0")}</i>
+                </div>
+                <p>{step.label}</p>
+                <h3>{step.title}</h3>
+                <span>{step.text}</span>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <RepairStory />
+
+      <section className="one-team" id="team">
+        <div className="one-team__wash" aria-hidden="true" />
+        <div className="wrap">
+          <div className="section-intro section-intro--split" data-reveal>
+            <div>
+              <p className="eyebrow">
+                <span>03</span>
+                Одна команда
+              </p>
+              <h2>Весь результат — в одних руках</h2>
+            </div>
+            <p>
+              Вам не нужно самостоятельно соединять разных специалистов и
+              следить, чтобы каждый следующий этап совпал с предыдущим.
+            </p>
+          </div>
+
+          <div className="comparison" data-reveal>
+            <article className="comparison__fragmented">
+              <p>Разрозненный процесс</p>
+              <div className="fragment-cloud" aria-hidden="true">
+                {[
+                  "Отделочник",
+                  "Сантехник",
+                  "Двери",
+                  "Кухня",
+                  "Мебель",
+                  "Техника",
+                ].map((item, index) => (
+                  <span key={item} style={{ "--i": index } as CSSProperties}>
+                    {item}
+                  </span>
+                ))}
+              </div>
+              <span>
+                Несколько графиков, зон ответственности и точек контроля
+              </span>
+            </article>
+
+            <div className="comparison__bridge" aria-hidden="true">
+              <span />
+              <i>TRINOVA</i>
+            </div>
+
+            <article className="comparison__unified">
+              <Logo variant="dark" mode="compact" />
+              <p>Одна команда</p>
+              <h3>Отделка, монтаж, сборка и подключение работают на один результат</h3>
+              <span>
+                Согласованная последовательность и понятный контакт по объекту
+              </span>
+            </article>
+          </div>
+
+          <div className="benefit-strip">
+            {[
+              {
+                title: "Свои специалисты",
+                text: "Основные работы выполняют мастера, которые уже взаимодействуют друг с другом.",
+              },
+              {
+                title: "Понятная смета",
+                text: "Фиксируем перечень работ и согласовываем изменения до их выполнения.",
+              },
+              {
+                title: "Подход под бюджет",
+                text: "Предлагаем практичный, оптимальный или индивидуальный вариант комплектации.",
+              },
+            ].map((benefit, index) => (
+              <article key={benefit.title} data-reveal>
+                <span>0{index + 1}</span>
+                <h3>{benefit.title}</h3>
+                <p>{benefit.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="materials" aria-labelledby="materials-title">
+        <div className="materials__backdrop" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className="wrap materials__layout">
+          <div className="materials__copy" data-reveal>
+            <p className="eyebrow eyebrow--dark">
+              <span>04</span>
+              Материалы и комплектация
+            </p>
+            <h2 id="materials-title">
+              Красиво — не значит переплачивать
+            </h2>
+            <p>
+              Помогаем подобрать материалы и мебель, предлагаем решения под
+              бюджет и по отдельным категориям — более выгодные условия.
+            </p>
+            <p>
+              Смотрим не на отдельный образец, а на то, как материалы, мебель и
+              бытовые сценарии будут работать вместе.
+            </p>
+          </div>
+
+          <div className="material-stack">
+            {materialOptions.map((option, index) => (
               <article
-                className="service-card"
-                key={service.number}
+                className={`material-card material-card--${option.tone}`}
+                key={option.name}
                 data-reveal
               >
-                <span className="service-card__number">{service.number}</span>
-                <div className="service-card__body">
-                  <h3>{service.title}</h3>
-                  <p>{service.text}</p>
+                <div className="material-card__sample" aria-hidden="true">
+                  <span />
                 </div>
-                <div className="tag-list">
-                  {service.tags.map((tag) => (
-                    <span key={tag}>{tag}</span>
-                  ))}
+                <div>
+                  <span>0{index + 1}</span>
+                  <h3>{option.name}</h3>
+                  <p>{option.note}</p>
                 </div>
               </article>
             ))}
@@ -171,244 +228,172 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="space-threshold space-threshold--dark" aria-hidden="true">
-        <span />
-      </div>
-
-      <section className="spatial-section process" id="process">
-        <div className="process__light" aria-hidden="true" />
-        <div className="section-plan section-plan--dark" aria-hidden="true" />
-        <div className="zone-index zone-index--dark" aria-hidden="true">
-          03 · Маршрут ремонта
-        </div>
+      <section className="workflow" id="process">
         <div className="wrap">
-          <div
-            className="section-heading section-heading--split section-heading--dark"
-            data-reveal
-          >
+          <div className="section-intro section-intro--split" data-reveal>
             <div>
-              <p className="zone-label zone-label--dark">
-                <span>03</span>
-                Понятный процесс
+              <p className="eyebrow eyebrow--dark">
+                <span>05</span>
+                Как проходит работа
               </p>
-              <h2>Движение от задачи к готовому жилью</h2>
+              <h2>Понятный маршрут без лишнего шума</h2>
             </div>
             <p>
-              Клиенту не нужно соединять отдельных мастеров в один процесс.
-              Ведём объект последовательно и заранее согласовываем изменения.
+              Каждый следующий шаг начинается после уточнения исходных данных и
+              согласования состава работ.
             </p>
           </div>
 
-          <div className="process-layout">
-            <div className="process-corridor" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-              <span />
-            </div>
-            <div className="process-list">
-              {process.map((step) => (
-                <article className="process-step" key={step.number} data-reveal>
-                  <span>{step.number}</span>
+          <div className="workflow-line" aria-hidden="true">
+            <span />
+          </div>
+          <ol className="workflow-list">
+            {processSteps.map((step) => (
+              <li key={step.number} data-reveal>
+                <span className="workflow-list__number">{step.number}</span>
+                <div>
                   <h3>{step.title}</h3>
                   <p>{step.text}</p>
-                </article>
-              ))}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="pricing" id="cost">
+        <div className="pricing__light" aria-hidden="true" />
+        <div className="wrap pricing__layout">
+          <div className="pricing__copy" data-reveal>
+            <p className="eyebrow eyebrow--dark">
+              <span>06</span>
+              Стоимость
+            </p>
+            <h2>Стоимость рассчитывается под конкретную квартиру</h2>
+            <p>
+              Мы не называем случайную цену за квадратный метр. Предварительная
+              оценка появляется после знакомства с объектом и задачами.
+            </p>
+            <div className="pricing__actions">
+              <a
+                className="button button--gold"
+                href={createWhatsAppLink(estimateMessage)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Получить предварительную оценку
+              </a>
+              <a className="text-action" href={contacts.phoneHref}>
+                {contacts.phone}
+              </a>
             </div>
+          </div>
+
+          <div className="pricing__factors" data-reveal>
+            <p>На расчёт влияют</p>
+            <ol>
+              {pricingFactors.map((factor, index) => (
+                <li key={factor}>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  {factor}
+                </li>
+              ))}
+            </ol>
+            <span className="pricing__note">
+              Изменения согласовываем до выполнения
+            </span>
           </div>
         </div>
       </section>
 
-      <div className="space-threshold space-threshold--light" aria-hidden="true">
-        <span />
-      </div>
-
-      <section className="spatial-section cost" id="cost">
-        <div className="section-plan section-plan--light" aria-hidden="true" />
-        <div className="zone-index" aria-hidden="true">
-          04 · Ориентир по стоимости
-        </div>
-        <div className="wrap">
-          <div className="cost__layout">
-            <div className="cost__intro" data-reveal>
-              <p className="zone-label">
-                <span>04</span>
-                Стоимость
-              </p>
-              <h2>Рассчитаем по вашей квартире и задачам</h2>
-              <p>
-                Итог зависит от площади, состояния white box, состава работ,
-                выбранных материалов, мебели и техники. Поэтому не называем
-                усреднённую цифру без исходных данных.
-              </p>
-              <div className="cost__actions">
-                <a
-                  className="button button--ink"
-                  href={createWhatsAppLink(estimateMessage)}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Обсудить расчёт
-                </a>
-                <a className="quiet-link quiet-link--ink" href={contacts.phoneHref}>
-                  {contacts.phone}
-                </a>
-              </div>
-            </div>
-
-            <div className="estimate-card" data-reveal>
-              <div className="estimate-card__head">
-                <span>Для предварительной оценки</span>
-                <Logo variant="dark" mode="compact" />
-              </div>
-              <ol>
-                <li>
-                  <span>01</span>
-                  <div>
-                    <h3>Площадь и адрес</h3>
-                    <p>Город, площадь квартиры и планировка.</p>
-                  </div>
-                </li>
-                <li>
-                  <span>02</span>
-                  <div>
-                    <h3>Состояние white box</h3>
-                    <p>Фотографии или короткое видео текущего состояния.</p>
-                  </div>
-                </li>
-                <li>
-                  <span>03</span>
-                  <div>
-                    <h3>Желаемый результат</h3>
-                    <p>Что нужно установить, собрать и подключить.</p>
-                  </div>
-                </li>
-              </ol>
-              <p className="estimate-card__note">
-                После знакомства уточним детали и предложим понятный следующий
-                шаг.
-              </p>
-            </div>
-          </div>
-
-          <div className="principles">
-            <div className="principles__heading" data-reveal>
-              <p className="zone-label">
-                <span>04.1</span>
-                Принципы работы
-              </p>
-              <h2>Спокойная работа.<br />Комплексный результат.</h2>
-            </div>
-            <div className="principles__grid">
-              {benefits.map((benefit) => (
-                <article className="principle-card" key={benefit.number} data-reveal>
-                  <span>{benefit.number}</span>
-                  <h3>{benefit.title}</h3>
-                  <p>{benefit.text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div className="space-threshold space-threshold--dark" aria-hidden="true">
-        <span />
-      </div>
-
-      <section className="spatial-section portfolio" id="portfolio">
+      <section className="portfolio" id="portfolio">
         <div className="portfolio__glow" aria-hidden="true" />
-        <div className="section-plan section-plan--dark" aria-hidden="true" />
-        <div className="zone-index zone-index--dark" aria-hidden="true">
-          05 · Объекты
-        </div>
         <div className="wrap">
-          <div
-            className="section-heading section-heading--split section-heading--dark"
-            data-reveal
-          >
+          <div className="section-intro section-intro--split" data-reveal>
             <div>
-              <p className="zone-label zone-label--dark">
-                <span>05</span>
-                Портфолио
+              <p className="eyebrow eyebrow--dark">
+                <span>07</span>
+                Объекты TRINOVA
               </p>
-              <h2>Объекты TRINOVA</h2>
+              <h2>Первый объект скоро появится здесь</h2>
             </div>
             <p>
-              Сейчас мы завершаем первый объект, который станет подробным кейсом
-              TRINOVA. Покажем состояние квартиры, этапы работ, принятые решения
-              и итоговый результат.
+              Сейчас завершаем первый объект, который станет полноценным кейсом
+              TRINOVA: покажем этапы, решения и итоговый результат.
             </p>
           </div>
 
-          <article className="future-case" data-reveal>
-            <div className="future-case__visuals">
-              {["Фотографии до", "Процесс работ", "Фотографии после"].map(
-                (label, index) => (
-                  <div className="case-frame" key={label}>
-                    <div className={`case-plan case-plan--${index + 1}`}>
-                      <span />
-                      <span />
-                      <span />
-                      <span />
-                    </div>
-                    <div className="case-frame__caption">
-                      <span>0{index + 1}</span>
-                      <p>{label}</p>
-                    </div>
+          <div className="case-preview" data-reveal>
+            <div className="case-preview__visuals">
+              {futureCaseSlots.map((slot, index) => (
+                <div className={`case-slot case-slot--${index + 1}`} key={slot.label}>
+                  <div className="case-slot__texture" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
                   </div>
-                ),
-              )}
+                  <p>
+                    <span>{slot.number}</span>
+                    {slot.label}
+                  </p>
+                </div>
+              ))}
             </div>
 
-            <div className="future-case__info">
+            <div className="case-preview__facts">
               <div>
-                <p className="zone-label zone-label--dark">
-                  <span>01</span>
-                  Первый кейс
-                </p>
-                <h3>Скоро покажем объект подробно</h3>
+                <span>Честное портфолио</span>
+                <h3>Только реальные фотографии и факты</h3>
                 <p>
-                  Не выдаём нейтральные визуализации за выполненные работы.
-                  Здесь появятся реальные фотографии и факты после завершения
-                  объекта.
+                  Не выдаём визуализации или чужие интерьеры за выполненные
+                  работы.
                 </p>
               </div>
               <dl>
                 {futureCaseDetails.map((item) => (
                   <div key={item}>
                     <dt>{item}</dt>
-                    <dd>Добавим в кейс</dd>
+                    <dd>Добавим после завершения</dd>
                   </div>
                 ))}
               </dl>
             </div>
-          </article>
+          </div>
         </div>
       </section>
 
       <section className="final-cta">
-        <div className="final-cta__portal" aria-hidden="true">
+        <div className="final-cta__room" aria-hidden="true">
+          <span />
           <span />
           <span />
           <span />
         </div>
         <div className="wrap final-cta__content" data-reveal>
-          <p className="zone-label zone-label--dark">
-            <span>06</span>
-            {business.region}
+          <Logo variant="light" mode="compact" />
+          <p className="eyebrow eyebrow--dark">
+            <span>{business.region}</span>
+            Начнём с вашей квартиры
           </p>
-          <h2>Обсудим пространство, в которое хочется заехать жить</h2>
+          <h2>Расскажите, какую квартиру нужно подготовить к жизни</h2>
           <p>
-            Расскажите о квартире и задачах. Зададим уточняющие вопросы и
-            сориентируем по дальнейшим шагам.
+            Пришлите площадь, фото и пожелания — предварительно оценим объём
+            работ и предложим следующие шаги.
           </p>
           <div className="final-cta__actions">
-            <a className="button button--primary" href={contacts.phoneHref}>
+            <a
+              className="button button--gold"
+              href={createWhatsAppLink(estimateMessage)}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Оставить заявку
+            </a>
+            <a className="button button--glass" href={contacts.phoneHref}>
               Позвонить
             </a>
             <a
-              className="button button--outline"
+              className="text-action"
               href={createWhatsAppLink(estimateMessage)}
               target="_blank"
               rel="noreferrer"
@@ -421,16 +406,15 @@ export default function Home() {
 
       <footer className="footer">
         <div className="wrap footer__main">
-          <div>
-            <Logo variant="light" mode="full" />
-          </div>
-          <nav className="footer__links" aria-label="Навигация в подвале">
-            <a href="#services">Что входит</a>
-            <a href="#process">Процесс</a>
-            <a href="#cost">Стоимость</a>
-            <a href="#portfolio">Объекты</a>
+          <Logo variant="light" mode="full" />
+          <nav aria-label="Навигация в подвале">
+            {navigation.map((item) => (
+              <a key={item.href} href={item.href}>
+                {item.label}
+              </a>
+            ))}
           </nav>
-          <div className="footer__contacts">
+          <div className="footer__contact">
             <span>Связаться</span>
             <a href={contacts.phoneHref}>{contacts.phone}</a>
             <a href={contacts.whatsapp} target="_blank" rel="noreferrer">
@@ -444,6 +428,17 @@ export default function Home() {
           <span>{business.region}</span>
         </div>
       </footer>
+
+      <div className="mobile-contact-bar" aria-label="Быстрые контакты">
+        <a href={contacts.phoneHref}>Позвонить</a>
+        <a
+          href={createWhatsAppLink(estimateMessage)}
+          target="_blank"
+          rel="noreferrer"
+        >
+          WhatsApp
+        </a>
+      </div>
     </main>
   );
 }

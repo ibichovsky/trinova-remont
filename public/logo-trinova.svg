@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 280" role="img" aria-labelledby="title desc">
+  <title id="title">TRINOVA</title>
+  <desc id="desc">Создаём пространство для жизни</desc>
+  <rect width="620" height="280" fill="#0b0b0e"/>
+  <g fill="#d5a15d" transform="translate(251 18)">
+    <path d="M9 41H53V51H37V99H25V51H9V41Z"/>
+    <path d="M48 99V43H59L97 80V47H109V102L60 58V99H48Z"/>
+    <path d="M35 33L64 5L115 55H98L64 20L49 33H35Z"/>
+    <path d="M70 42H77V49H70V42ZM81 42H88V49H81V42ZM70 53H77V60H70V53ZM81 53H88V60H81V53Z"/>
+  </g>
+  <text x="310" y="190" fill="#f4f1eb" font-family="Arial, sans-serif" font-size="52" font-weight="300" letter-spacing="20" text-anchor="middle">TRINOVA</text>
+  <path d="M107 219H181M439 219H513" stroke="#d5a15d" stroke-width="1"/>
+  <text x="310" y="225" fill="#d5a15d" font-family="Arial, sans-serif" font-size="12" letter-spacing="3.2" text-anchor="middle">СОЗДАЁМ ПРОСТРАНСТВО ДЛЯ ЖИЗНИ</text>
+</svg>

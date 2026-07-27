@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { Manrope } from "next/font/google";
 import "./globals.css";
+import { seo } from "@/src/config/seo";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -9,45 +10,45 @@ const manrope = Manrope({
   display: "swap",
 });
 
-const title = "TRINOVA — комплексный ремонт квартир в Москве и Химках";
-const description =
-  "Комплексный ремонт квартир от white box до готового жилья. Отделка, двери, сантехника, кухня, гардеробные, мебель и подключение техники одной командой.";
-
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
   const host =
     requestHeaders.get("x-forwarded-host") ??
     requestHeaders.get("host") ??
-    "trinova-remont.bichugan.chatgpt.site";
+    new URL(seo.fallbackOrigin).host;
   const protocol =
     requestHeaders.get("x-forwarded-proto") ??
     (host.includes("localhost") ? "http" : "https");
   const origin = `${protocol}://${host}`;
 
   return {
-    title,
-    description,
+    metadataBase: new URL(origin),
+    title: seo.title,
+    description: seo.description,
+    applicationName: "TRINOVA",
+    alternates: {
+      canonical: "/",
+    },
     openGraph: {
       type: "website",
       locale: "ru_RU",
-      title: "TRINOVA — создаём пространство для жизни",
-      description:
-        "Комплексный ремонт квартир в Москве и Химках от white box до полностью готового жилья.",
+      url: origin,
+      title: seo.openGraphTitle,
+      description: seo.openGraphDescription,
       siteName: "TRINOVA",
       images: [
         {
           url: `${origin}/og.png`,
           width: 1720,
           height: 907,
-          alt: "TRINOVA — создаём пространство для жизни",
+          alt: seo.openGraphTitle,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: "TRINOVA — создаём пространство для жизни",
-      description:
-        "Комплексный ремонт квартир в Москве и Химках от white box до полностью готового жилья.",
+      title: seo.openGraphTitle,
+      description: seo.openGraphDescription,
       images: [`${origin}/og.png`],
     },
     icons: {
@@ -59,6 +60,7 @@ export async function generateMetadata(): Promise<Metadata> {
       index: true,
       follow: true,
     },
+    category: "Комплексный ремонт квартир",
   };
 }
 
