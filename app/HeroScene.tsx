@@ -13,6 +13,28 @@ const estimateMessage =
 export function HeroScene() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [showPrelude, setShowPrelude] = useState(false);
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const compact = window.matchMedia("(max-width: 620px)").matches;
+    const alreadySeen = window.sessionStorage.getItem("trinova-intro-seen");
+    if (reducedMotion || compact || alreadySeen) return;
+
+    let hideTimer = 0;
+    const frame = requestAnimationFrame(() => {
+      window.sessionStorage.setItem("trinova-intro-seen", "1");
+      setShowPrelude(true);
+      hideTimer = window.setTimeout(() => setShowPrelude(false), 2100);
+    });
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(hideTimer);
+    };
+  }, []);
 
   useEffect(() => {
     const updateHeader = () => setScrolled(window.scrollY > 56);
@@ -32,28 +54,34 @@ export function HeroScene() {
 
   return (
     <>
-      <div className="prelude" aria-hidden="true">
-        <div className="prelude__ambient" />
-        <div className="prelude__line" />
-        <div className="prelude__portal">
-          <div className="prelude__light" />
-          <div className="prelude__frame" />
-          <div className="prelude__door">
-            <span />
+      {showPrelude ? (
+        <div className="prelude" aria-hidden="true">
+          <div className="prelude__ambient" />
+          <div className="prelude__line" />
+          <div className="prelude__portal">
+            <div className="prelude__light" />
+            <div className="prelude__frame" />
+            <div className="prelude__door">
+              <span />
+            </div>
+            <div className="prelude__floor">
+              <span />
+              <span />
+              <span />
+            </div>
           </div>
-          <div className="prelude__floor">
-            <span />
-            <span />
-            <span />
+          <div className="prelude__identity">
+            <Logo variant="light" mode="compact" />
+            <span>Входим в пространство</span>
           </div>
         </div>
-        <div className="prelude__identity">
-          <Logo variant="light" mode="compact" />
-          <span>Входим в пространство</span>
-        </div>
-      </div>
+      ) : null}
 
-      <header className={`site-header ${scrolled ? "is-compact" : ""}`}>
+      <header
+        className={`site-header ${scrolled ? "is-compact" : ""} ${
+          showPrelude ? "is-intro-playing" : "is-intro-skipped"
+        }`}
+      >
         <div className="site-header__shell wrap">
           <a
             className="header-brand"
@@ -123,7 +151,12 @@ export function HeroScene() {
         </div>
       </header>
 
-      <section className="hero" id="top">
+      <section
+        className={`hero ${
+          showPrelude ? "is-intro-playing" : "is-intro-skipped"
+        }`}
+        id="top"
+      >
         <HeroAtmosphere />
         <div className="hero__grain" aria-hidden="true" />
 

@@ -114,6 +114,9 @@ export function HeroAtmosphere() {
     const compact = window.matchMedia("(max-width: 760px)").matches;
     const pointerTarget = { x: 0, y: 0 };
     let frame = 0;
+    let running = false;
+    let inView = true;
+    let pageVisible = document.visibilityState === "visible";
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, compact ? 1 : 1.4);
@@ -133,22 +136,59 @@ export function HeroAtmosphere() {
 
     const startedAt = performance.now();
     const render = (now: number) => {
-      resize();
+      if (!inView || !pageVisible) {
+        running = false;
+        return;
+      }
       gl.uniform2f(resolution, canvas.width, canvas.height);
       gl.uniform1f(time, (now - startedAt) / 1000);
       gl.uniform2f(pointer, pointerTarget.x, pointerTarget.y);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
       if (!reducedMotion && !compact) {
         frame = requestAnimationFrame(render);
+      } else {
+        running = false;
       }
     };
 
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    render(performance.now());
+    const start = () => {
+      if (running || !inView || !pageVisible) return;
+      running = true;
+      frame = requestAnimationFrame(render);
+    };
+
+    const onVisibilityChange = () => {
+      pageVisible = document.visibilityState === "visible";
+      if (pageVisible) start();
+    };
+
+    const resizeObserver = new ResizeObserver(() => {
+      resize();
+      start();
+    });
+    const visibilityObserver = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView) start();
+      },
+      { rootMargin: "80px" },
+    );
+
+    if (!compact && !reducedMotion) {
+      window.addEventListener("pointermove", onPointerMove, { passive: true });
+    }
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    resizeObserver.observe(canvas);
+    visibilityObserver.observe(canvas);
+    resize();
+    start();
 
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", onPointerMove);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      resizeObserver.disconnect();
+      visibilityObserver.disconnect();
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
       gl.deleteShader(vertexShader);

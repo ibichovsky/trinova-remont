@@ -1,11 +1,35 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { storyStages } from "@/src/config/services";
+
+const RepairScene3D = lazy(() =>
+  import("./RepairScene3D").then((module) => ({
+    default: module.RepairScene3D,
+  })),
+);
 
 export function RepairStory() {
   const sectionRef = useRef<HTMLElement>(null);
   const [activeStage, setActiveStage] = useState(0);
+  const [sceneReady, setSceneReady] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setSceneReady(true);
+        observer.disconnect();
+      },
+      { rootMargin: "80% 0px" },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -15,9 +39,12 @@ export function RepairStory() {
       "(prefers-reduced-motion: reduce)",
     ).matches;
     if (reducedMotion) {
-      setActiveStage(storyStages.length - 1);
       section.style.setProperty("--story-progress", "1");
-      return;
+      section.style.setProperty("--story-intro-alpha", "0");
+      const reducedFrame = requestAnimationFrame(() => {
+        setActiveStage(storyStages.length - 1);
+      });
+      return () => cancelAnimationFrame(reducedFrame);
     }
 
     let frame = 0;
@@ -29,9 +56,13 @@ export function RepairStory() {
         const progress = Math.max(0, Math.min(1, -bounds.top / travel));
         const stage = Math.min(
           storyStages.length - 1,
-          Math.floor(progress * storyStages.length),
+          Math.round(progress * storyStages.length),
         );
         section.style.setProperty("--story-progress", progress.toFixed(4));
+        section.style.setProperty(
+          "--story-intro-alpha",
+          Math.max(0, 1 - progress * 12).toFixed(3),
+        );
         setActiveStage((current) => (current === stage ? current : stage));
       });
     };
@@ -47,81 +78,46 @@ export function RepairStory() {
     };
   }, []);
 
-  const built = (stage: number) =>
-    activeStage >= stage ? "is-built" : "is-pending";
-
   return (
     <section className="repair-story" id="cycle" ref={sectionRef}>
       <div className="repair-story__sticky">
-        <div className="repair-story__scene" aria-hidden="true">
-          <div className="scene-halo" />
-          <div className="apartment-model">
-            <div className="room-plane room-plane--floor">
-              <div className={`finish-layer floor-finish ${built(1)}`} />
-              <div className="floor-grid" />
-            </div>
-            <div className="room-plane room-plane--back">
-              <div className={`finish-layer wall-finish ${built(2)}`} />
-              <div className="raw-wall-marks" />
-              <div className="room-window">
-                <span />
-                <span />
+        <div className="repair-story__scene">
+          <div className="scene-halo" aria-hidden="true" />
+          <Suspense
+            fallback={
+              <div
+                className="repair-scene-canvas is-fallback"
+                aria-hidden="true"
+              >
+                <div className="repair-scene-canvas__fallback">
+                  <span />
+                  <span />
+                  <span />
+                </div>
               </div>
-            </div>
-            <div className="room-plane room-plane--side">
-              <div className={`finish-layer wall-finish ${built(2)}`} />
-            </div>
-
-            <div className={`model-piece door-block ${built(3)}`}>
-              <div className="door-block__leaf" />
-              <div className="door-block__handle" />
-            </div>
-
-            <div className={`model-piece plumbing-zone ${built(4)}`}>
-              <div className="plumbing-zone__pipes" />
-              <div className="plumbing-zone__basin" />
-              <div className="plumbing-zone__tap" />
-            </div>
-
-            <div className={`model-piece kitchen-block ${built(5)}`}>
-              <div className="kitchen-block__upper">
-                <span />
-                <span />
-                <span />
+            }
+          >
+            {sceneReady ? (
+              <RepairScene3D activeStage={activeStage} />
+            ) : (
+              <div
+                className="repair-scene-canvas is-fallback"
+                aria-hidden="true"
+              >
+                <div className="repair-scene-canvas__fallback">
+                  <span />
+                  <span />
+                  <span />
+                </div>
               </div>
-              <div className="kitchen-block__counter" />
-              <div className="kitchen-block__lower">
-                <span />
-                <span />
-                <span />
-                <span />
-              </div>
-            </div>
-
-            <div className={`model-piece wardrobe-block ${built(6)}`}>
-              <span />
-              <span />
-              <span />
-            </div>
-
-            <div className={`model-piece sofa-block ${built(7)}`}>
-              <div className="sofa-block__back" />
-              <div className="sofa-block__seat" />
-              <div className="sofa-block__arm sofa-block__arm--left" />
-              <div className="sofa-block__arm sofa-block__arm--right" />
-            </div>
-            <div className={`model-piece table-block ${built(7)}`} />
-            <div className={`model-piece pendant-light ${built(7)}`}>
-              <span />
-            </div>
-          </div>
-
-          <div className="scene-status">
+            )}
+          </Suspense>
+          <div className="scene-status" aria-live="polite">
             <span className="scene-status__count">
               {String(activeStage + 1).padStart(2, "0")} /{" "}
               {String(storyStages.length).padStart(2, "0")}
             </span>
-            <span className="scene-status__line">
+            <span className="scene-status__line" aria-hidden="true">
               <i
                 style={{
                   width: `${((activeStage + 1) / storyStages.length) * 100}%`,
@@ -139,8 +135,8 @@ export function RepairStory() {
           </p>
           <h2>Квартира собирается шаг за шагом</h2>
           <p>
-            Прокручивайте страницу: пространство меняется вместе с реальной
-            последовательностью работ.
+            Девять понятных этапов — от проверки white box до подключения
+            техники и готовности к заезду.
           </p>
         </div>
       </div>

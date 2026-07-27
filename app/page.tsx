@@ -1,5 +1,4 @@
 import { HeroScene } from "./HeroScene";
-import type { CSSProperties } from "react";
 import { MotionOrchestrator } from "./MotionOrchestrator";
 import { RepairStory } from "./RepairStory";
 import { Logo } from "@/src/components/Logo";
@@ -7,7 +6,7 @@ import { business } from "@/src/config/business";
 import { contacts, createWhatsAppLink } from "@/src/config/contacts";
 import { navigation } from "@/src/config/navigation";
 import { processSteps } from "@/src/config/process";
-import { pricingFactors } from "@/src/config/pricing";
+import { pricingGroups, pricingSteps } from "@/src/config/pricing";
 import {
   futureCaseDetails,
   futureCaseSlots,
@@ -123,7 +122,7 @@ export default function Home() {
           <div className="comparison" data-reveal>
             <article className="comparison__fragmented">
               <p>Разрозненный процесс</p>
-              <div className="fragment-cloud" aria-hidden="true">
+              <div className="fragment-cloud">
                 {[
                   "Отделочник",
                   "Сантехник",
@@ -132,12 +131,14 @@ export default function Home() {
                   "Мебель",
                   "Техника",
                 ].map((item, index) => (
-                  <span key={item} style={{ "--i": index } as CSSProperties}>
+                  <span key={item}>
+                    <i>{String(index + 1).padStart(2, "0")}</i>
                     {item}
+                    <small>отдельный график</small>
                   </span>
                 ))}
               </div>
-              <span>
+              <span className="comparison__caption">
                 Несколько графиков, зон ответственности и точек контроля
               </span>
             </article>
@@ -150,8 +151,18 @@ export default function Home() {
             <article className="comparison__unified">
               <Logo variant="dark" mode="compact" />
               <p>Одна команда</p>
-              <h3>Отделка, монтаж, сборка и подключение работают на один результат</h3>
-              <span>
+              <h3>Одна команда — один готовый результат</h3>
+              <ol className="unified-flow">
+                {["Осмотр", "Смета", "Работы", "Передача"].map(
+                  (item, index) => (
+                    <li key={item}>
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                      {item}
+                    </li>
+                  ),
+                )}
+              </ol>
+              <span className="comparison__caption">
                 Согласованная последовательность и понятный контакт по объекту
               </span>
             </article>
@@ -290,17 +301,29 @@ export default function Home() {
           </div>
 
           <div className="pricing__factors" data-reveal>
-            <p>На расчёт влияют</p>
-            <ol>
-              {pricingFactors.map((factor, index) => (
-                <li key={factor}>
+            <p>Как формируется стоимость</p>
+            <ol className="pricing-steps">
+              {pricingSteps.map((step, index) => (
+                <li key={step.title}>
                   <span>{String(index + 1).padStart(2, "0")}</span>
-                  {factor}
+                  <div>
+                    <strong>{step.title}</strong>
+                    <small>{step.text}</small>
+                  </div>
                 </li>
               ))}
             </ol>
+            <div className="pricing-groups">
+              <span>На расчёт влияют</span>
+              <div>
+                {pricingGroups.map((group) => (
+                  <i key={group}>{group}</i>
+                ))}
+              </div>
+            </div>
             <span className="pricing__note">
-              Изменения согласовываем до выполнения
+              Предварительная оценка — по фото и планировке. Смета — после
+              осмотра и согласования состава работ.
             </span>
           </div>
         </div>
@@ -318,8 +341,9 @@ export default function Home() {
               <h2>Первый объект скоро появится здесь</h2>
             </div>
             <p>
-              Сейчас завершаем первый объект, который станет полноценным кейсом
-              TRINOVA: покажем этапы, решения и итоговый результат.
+              Сейчас мы завершаем первый объект, который станет подробным кейсом
+              TRINOVA. Покажем состояние квартиры, этапы работ, принятые решения
+              и итоговый результат.
             </p>
           </div>
 
@@ -375,7 +399,7 @@ export default function Home() {
             <span>{business.region}</span>
             Начнём с вашей квартиры
           </p>
-          <h2>Расскажите, какую квартиру нужно подготовить к жизни</h2>
+          <h2>Расскажите о квартире — подготовим предварительную оценку</h2>
           <p>
             Пришлите площадь, фото и пожелания — предварительно оценим объём
             работ и предложим следующие шаги.
