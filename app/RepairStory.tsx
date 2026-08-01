@@ -10,13 +10,9 @@ function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
 }
 
-function smoothstep(edge0: number, edge1: number, value: number) {
-  const position = clamp((value - edge0) / (edge1 - edge0), 0, 1);
-  return position * position * (3 - 2 * position);
-}
-
 export function RepairStory() {
   const sectionRef = useRef<HTMLElement>(null);
+  const stepRefs = useRef<Array<HTMLLIElement | null>>([]);
   const activeStageRef = useRef(0);
   const [activeStage, setActiveStage] = useState(0);
 
@@ -38,17 +34,31 @@ export function RepairStory() {
         const bounds = section.getBoundingClientRect();
         const travel = Math.max(1, section.offsetHeight - window.innerHeight);
         const progress = clamp(-bounds.top / travel, 0, 1);
-        const position = progress * (storyStages.length - 1);
-        const from = Math.floor(position);
-        const to = Math.min(storyStages.length - 1, from + 1);
-        const local = position - from;
-        const blend = smoothstep(0.62, 1, local);
-        const nextStage = blend < 0.5 ? from : to;
+        const viewportFocus = window.innerHeight * 0.5;
+        let nextStage = 0;
+        let closestDistance = Number.POSITIVE_INFINITY;
+
+        stepRefs.current.forEach((step, index) => {
+          if (!step) return;
+
+          const stepBounds = step.getBoundingClientRect();
+          const stepCenter = stepBounds.top + stepBounds.height / 2;
+          const distance = Math.abs(stepCenter - viewportFocus);
+
+          if (distance < closestDistance) {
+            closestDistance = distance;
+            nextStage = index;
+          }
+        });
 
         section.style.setProperty("--story-progress", progress.toFixed(4));
         section.style.setProperty(
           "--story-intro-alpha",
-          clamp(1 - progress * 11, 0, 1).toFixed(3),
+          clamp(
+            1 - Math.max(0, -bounds.top) / (window.innerHeight * 0.38),
+            0,
+            1,
+          ).toFixed(3),
         );
 
         if (nextStage !== activeStageRef.current) {
@@ -152,6 +162,9 @@ export function RepairStory() {
             }`}
             id={`cycle-${stage.number}`}
             key={stage.number}
+            ref={(node) => {
+              stepRefs.current[index] = node;
+            }}
           >
             <div className={styles.mobileMedia} data-focus={stage.focus}>
               <img

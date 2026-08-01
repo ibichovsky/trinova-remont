@@ -392,7 +392,7 @@ export default function Home() {
             alt=""
             decoding="async"
             loading="lazy"
-            src="/images/cycle-ready-v2.webp"
+            src="/images/cycle-ready-v3.webp"
           />
         </div>
         <div className="wrap final-cta__content" data-reveal>

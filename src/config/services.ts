@@ -22,7 +22,7 @@ export const transformationSteps = [
   },
   {
     key: "ready",
-    image: "/images/cycle-ready-v2.webp",
+    image: "/images/cycle-ready-v3.webp",
     label: "Готово",
     title: "Передаём квартиру для заезда",
     text: "Завершаем бытовые работы и вместе проверяем комплексный результат.",
@@ -93,7 +93,7 @@ export const storyStages = [
   {
     number: "07",
     kicker: "Хранение",
-    frame: "/images/cycle-ready-v2.webp",
+    frame: "/images/cycle-ready-v3.webp",
     focus: "storage",
     visualTitle: "Встроенное хранение",
     materials: ["Полная высота", "Ровные зазоры", "Спокойная фактура"],
@@ -103,7 +103,7 @@ export const storyStages = [
   {
     number: "08",
     kicker: "Техника",
-    frame: "/images/cycle-ready-v2.webp",
+    frame: "/images/cycle-ready-v3.webp",
     focus: "appliances",
     visualTitle: "Техника на своих местах",
     materials: ["Духовой шкаф", "Варочная панель", "Проверка подключения"],
@@ -113,7 +113,7 @@ export const storyStages = [
   {
     number: "09",
     kicker: "Готовность",
-    frame: "/images/cycle-ready-v2.webp",
+    frame: "/images/cycle-ready-v3.webp",
     focus: "ready",
     visualTitle: "Пространство для жизни",
     materials: ["Мебель установлена", "Свет настроен", "Можно заезжать"],

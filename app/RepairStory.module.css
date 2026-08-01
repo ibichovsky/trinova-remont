@@ -64,7 +64,7 @@
   position: absolute;
   z-index: 2;
   top: 8svh;
-  right: max(24px, calc((100vw - 1480px) / 2));
+  right: max(24px, calc((100vw - 1620px) / 2));
   width: min(65vw, 1040px);
   height: min(79svh, 760px);
 }
@@ -316,7 +316,8 @@
   position: relative;
   z-index: 8;
   margin-top: -100svh;
-  padding-top: 92svh;
+  padding-top: 52svh;
+  padding-bottom: 47svh;
   list-style: none;
   pointer-events: none;
 }
@@ -324,11 +325,10 @@
 .step {
   display: grid;
   width: min(32vw, 450px);
-  min-height: 82svh;
+  min-height: 90svh;
   grid-template-columns: 42px 1fr;
   gap: 16px;
-  align-content: end;
-  padding-bottom: 8svh;
+  align-content: center;
   opacity: 0.2;
   transform: translateY(18px);
   transition:
