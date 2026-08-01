@@ -1,134 +1,91 @@
 "use client";
 
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { storyStages } from "@/src/config/services";
+/* eslint-disable @next/next/no-img-element -- controlled 2.5D compositor assets */
 
-const RepairScene3D = lazy(() =>
-  import("./RepairScene3D").then((module) => ({
-    default: module.RepairScene3D,
-  })),
-);
+import { useEffect, useRef, useState } from "react";
+import { storyStages } from "@/src/config/services";
+import styles from "./RepairStory.module.css";
+
+function clamp(value: number, min: number, max: number) {
+  return Math.min(max, Math.max(min, value));
+}
+
+function smoothstep(edge0: number, edge1: number, value: number) {
+  const position = clamp((value - edge0) / (edge1 - edge0), 0, 1);
+  return position * position * (3 - 2 * position);
+}
 
 export function RepairStory() {
   const sectionRef = useRef<HTMLElement>(null);
+  const activeStageRef = useRef(0);
   const [activeStage, setActiveStage] = useState(0);
-  const [sceneReady, setSceneReady] = useState(false);
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setSceneReady(true);
-        observer.disconnect();
-      },
-      { rootMargin: "80% 0px" },
+    const stackedMode = window.matchMedia(
+      "(max-width: 900px), (max-height: 700px), (prefers-reduced-motion: reduce)",
     );
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (reducedMotion) {
-      section.style.setProperty("--story-progress", "1");
-      section.style.setProperty("--story-intro-alpha", "0");
-      const reducedFrame = requestAnimationFrame(() => {
-        setActiveStage(storyStages.length - 1);
-      });
-      return () => cancelAnimationFrame(reducedFrame);
-    }
-
     let frame = 0;
+
     const update = () => {
-      cancelAnimationFrame(frame);
+      if (stackedMode.matches) return;
+      if (frame) return;
+
       frame = requestAnimationFrame(() => {
+        frame = 0;
         const bounds = section.getBoundingClientRect();
         const travel = Math.max(1, section.offsetHeight - window.innerHeight);
-        const progress = Math.max(0, Math.min(1, -bounds.top / travel));
-        const stage = Math.min(
-          storyStages.length - 1,
-          Math.round(progress * storyStages.length),
-        );
+        const progress = clamp(-bounds.top / travel, 0, 1);
+        const position = progress * (storyStages.length - 1);
+        const from = Math.floor(position);
+        const to = Math.min(storyStages.length - 1, from + 1);
+        const local = position - from;
+        const blend = smoothstep(0.62, 1, local);
+        const nextStage = blend < 0.5 ? from : to;
+
         section.style.setProperty("--story-progress", progress.toFixed(4));
         section.style.setProperty(
           "--story-intro-alpha",
-          Math.max(0, 1 - progress * 12).toFixed(3),
+          clamp(1 - progress * 11, 0, 1).toFixed(3),
         );
-        setActiveStage((current) => (current === stage ? current : stage));
+
+        if (nextStage !== activeStageRef.current) {
+          activeStageRef.current = nextStage;
+          setActiveStage(nextStage);
+        }
       });
+    };
+
+    const resetForMode = () => {
+      if (stackedMode.matches) {
+        section.style.removeProperty("--story-progress");
+        section.style.removeProperty("--story-intro-alpha");
+        activeStageRef.current = 0;
+        setActiveStage(0);
+      } else {
+        update();
+      }
     };
 
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update, { passive: true });
+    stackedMode.addEventListener("change", resetForMode);
 
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
+      stackedMode.removeEventListener("change", resetForMode);
     };
   }, []);
 
   return (
-    <section className="repair-story" id="cycle" ref={sectionRef}>
-      <div className="repair-story__sticky">
-        <div className="repair-story__scene">
-          <div className="scene-halo" aria-hidden="true" />
-          <Suspense
-            fallback={
-              <div
-                className="repair-scene-canvas is-fallback"
-                aria-hidden="true"
-              >
-                <div className="repair-scene-canvas__fallback">
-                  <span />
-                  <span />
-                  <span />
-                </div>
-              </div>
-            }
-          >
-            {sceneReady ? (
-              <RepairScene3D activeStage={activeStage} />
-            ) : (
-              <div
-                className="repair-scene-canvas is-fallback"
-                aria-hidden="true"
-              >
-                <div className="repair-scene-canvas__fallback">
-                  <span />
-                  <span />
-                  <span />
-                </div>
-              </div>
-            )}
-          </Suspense>
-          <div className="scene-status" aria-live="polite">
-            <span className="scene-status__count">
-              {String(activeStage + 1).padStart(2, "0")} /{" "}
-              {String(storyStages.length).padStart(2, "0")}
-            </span>
-            <span className="scene-status__line" aria-hidden="true">
-              <i
-                style={{
-                  width: `${((activeStage + 1) / storyStages.length) * 100}%`,
-                }}
-              />
-            </span>
-            <span>{storyStages[activeStage].kicker}</span>
-          </div>
-        </div>
-
-        <div className="repair-story__intro">
+    <section className={styles.root} id="cycle" ref={sectionRef}>
+      <div className={styles.sticky}>
+        <div className={styles.intro}>
           <p className="eyebrow eyebrow--dark">
             <span>02</span>
             Полный цикл ремонта
@@ -139,24 +96,91 @@ export function RepairStory() {
             техники и готовности к заезду.
           </p>
         </div>
+
+        <div className={styles.scene} aria-hidden="true">
+          <div className={styles.sceneStack}>
+            {storyStages.map((stage, index) => (
+              <figure
+                className={`${styles.stageFigure} ${
+                  activeStage === index ? styles.active : ""
+                }`}
+                data-focus={stage.focus}
+                key={stage.number}
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  fetchPriority={index < 2 ? "high" : "auto"}
+                  loading={index < 2 ? "eager" : "lazy"}
+                  src={stage.frame}
+                />
+                <span className={styles.focusHalo} />
+                <figcaption className={styles.sceneCaption}>
+                  <span>{stage.visualTitle}</span>
+                  <ul>
+                    {stage.materials.map((material) => (
+                      <li key={material}>{material}</li>
+                    ))}
+                  </ul>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+
+          <div className={styles.status}>
+            <span>
+              {String(activeStage + 1).padStart(2, "0")} /{" "}
+              {String(storyStages.length).padStart(2, "0")}
+            </span>
+            <span className={styles.statusLine}>
+              <i
+                style={{
+                  width: `${((activeStage + 1) / storyStages.length) * 100}%`,
+                }}
+              />
+            </span>
+            <span>{storyStages[activeStage].kicker}</span>
+          </div>
+        </div>
       </div>
 
-      <div className="repair-story__steps wrap">
+      <ol className={`${styles.steps} wrap`}>
         {storyStages.map((stage, index) => (
-          <article
-            className={`story-step ${activeStage === index ? "is-active" : ""}`}
+          <li
+            className={`${styles.step} ${
+              activeStage === index ? styles.stepActive : ""
+            }`}
+            id={`cycle-${stage.number}`}
             key={stage.number}
-            aria-current={activeStage === index ? "step" : undefined}
           >
-            <span className="story-step__number">{stage.number}</span>
-            <div>
+            <div className={styles.mobileMedia} data-focus={stage.focus}>
+              <img
+                alt={`Визуальная схема этапа: ${stage.title}`}
+                decoding="async"
+                loading="lazy"
+                src={stage.frame}
+              />
+              <span>{stage.visualTitle}</span>
+            </div>
+            <span className={styles.stepNumber}>{stage.number}</span>
+            <div className={styles.stepCopy}>
               <p>{stage.kicker}</p>
               <h3>{stage.title}</h3>
               <span>{stage.text}</span>
+              <ul>
+                {stage.materials.map((material) => (
+                  <li key={material}>{material}</li>
+                ))}
+              </ul>
             </div>
-          </article>
+          </li>
         ))}
-      </div>
+      </ol>
+
+      <p className={styles.disclaimer}>
+        Визуальная схема процесса. Не является фотографией выполненного объекта
+        TRINOVA.
+      </p>
     </section>
   );
 }

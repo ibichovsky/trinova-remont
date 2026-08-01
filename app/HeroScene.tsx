@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { HeroAtmosphere } from "./HeroAtmosphere";
 import { Logo } from "@/src/components/Logo";
 import { business } from "@/src/config/business";
 import { contacts, createWhatsAppLink } from "@/src/config/contacts";
@@ -13,28 +12,6 @@ const estimateMessage =
 export function HeroScene() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [showPrelude, setShowPrelude] = useState(false);
-
-  useEffect(() => {
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    const compact = window.matchMedia("(max-width: 620px)").matches;
-    const alreadySeen = window.sessionStorage.getItem("trinova-intro-seen");
-    if (reducedMotion || compact || alreadySeen) return;
-
-    let hideTimer = 0;
-    const frame = requestAnimationFrame(() => {
-      window.sessionStorage.setItem("trinova-intro-seen", "1");
-      setShowPrelude(true);
-      hideTimer = window.setTimeout(() => setShowPrelude(false), 2100);
-    });
-
-    return () => {
-      cancelAnimationFrame(frame);
-      window.clearTimeout(hideTimer);
-    };
-  }, []);
 
   useEffect(() => {
     const updateHeader = () => setScrolled(window.scrollY > 56);
@@ -54,33 +31,8 @@ export function HeroScene() {
 
   return (
     <>
-      {showPrelude ? (
-        <div className="prelude" aria-hidden="true">
-          <div className="prelude__ambient" />
-          <div className="prelude__line" />
-          <div className="prelude__portal">
-            <div className="prelude__light" />
-            <div className="prelude__frame" />
-            <div className="prelude__door">
-              <span />
-            </div>
-            <div className="prelude__floor">
-              <span />
-              <span />
-              <span />
-            </div>
-          </div>
-          <div className="prelude__identity">
-            <Logo variant="light" mode="compact" />
-            <span>Входим в пространство</span>
-          </div>
-        </div>
-      ) : null}
-
       <header
-        className={`site-header ${scrolled ? "is-compact" : ""} ${
-          showPrelude ? "is-intro-playing" : "is-intro-skipped"
-        }`}
+        className={`site-header is-intro-skipped ${scrolled ? "is-compact" : ""}`}
       >
         <div className="site-header__shell wrap">
           <a
@@ -151,34 +103,22 @@ export function HeroScene() {
         </div>
       </header>
 
-      <section
-        className={`hero ${
-          showPrelude ? "is-intro-playing" : "is-intro-skipped"
-        }`}
-        id="top"
-      >
-        <HeroAtmosphere />
-        <div className="hero__grain" aria-hidden="true" />
-
-        <div className="hero-room" aria-hidden="true">
-          <div className="hero-room__ceiling" />
-          <div className="hero-room__wall hero-room__wall--left" />
-          <div className="hero-room__wall hero-room__wall--right" />
-          <div className="hero-room__floor" />
-          <div className="hero-doorway">
-            <div className="hero-doorway__glow" />
-            <div className="hero-doorway__frame" />
-            <div className="hero-doorway__door">
-              <span />
-            </div>
-          </div>
-          <div className="hero-room__finish hero-room__finish--floor" />
-          <div className="hero-room__finish hero-room__finish--kitchen">
-            <span />
-            <span />
-            <span />
-          </div>
+      <section className="hero is-intro-skipped" id="top">
+        <div className="hero__media" aria-hidden="true">
+          <picture>
+            <source
+              media="(max-width: 620px)"
+              srcSet="/images/trinova-hero-mobile-v2.webp"
+            />
+            <img
+              alt=""
+              decoding="async"
+              fetchPriority="high"
+              src="/images/trinova-hero-v2.webp"
+            />
+          </picture>
         </div>
+        <div className="hero__grain" aria-hidden="true" />
 
         <div className="hero__content wrap">
           <div className="hero__brand">

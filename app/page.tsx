@@ -1,3 +1,5 @@
+/* eslint-disable @next/next/no-img-element -- pre-compressed editorial assets */
+
 import { HeroScene } from "./HeroScene";
 import { MotionOrchestrator } from "./MotionOrchestrator";
 import { RepairStory } from "./RepairStory";
@@ -85,10 +87,8 @@ export default function Home() {
             </div>
             {transformationSteps.map((step, index) => (
               <article className="transformation-step" key={step.key} data-reveal>
-                <div className={`mini-room mini-room--${step.key}`} aria-hidden="true">
-                  <span className="mini-room__floor" />
-                  <span className="mini-room__back" />
-                  <span className="mini-room__object" />
+                <div className="transformation-step__visual" aria-hidden="true">
+                  <img alt="" decoding="async" loading="lazy" src={step.image} />
                   <i>{String(index + 1).padStart(2, "0")}</i>
                 </div>
                 <p>{step.label}</p>
@@ -387,11 +387,13 @@ export default function Home() {
       </section>
 
       <section className="final-cta">
-        <div className="final-cta__room" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-          <span />
+        <div className="final-cta__media" aria-hidden="true">
+          <img
+            alt=""
+            decoding="async"
+            loading="lazy"
+            src="/images/cycle-ready-v2.webp"
+          />
         </div>
         <div className="wrap final-cta__content" data-reveal>
           <Logo variant="light" mode="compact" />
