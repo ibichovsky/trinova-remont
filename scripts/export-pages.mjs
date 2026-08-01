@@ -11,7 +11,7 @@ workerUrl.searchParams.set("static-export", Date.now().toString());
 const { default: worker } = await import(workerUrl.href);
 const siteUrl =
   process.env.SITE_URL ??
-  "https://trinova-remont.bichugan.chatgpt.site";
+  "https://trinova-remont.pages.dev";
 
 await rm(outputDir, { recursive: true, force: true });
 await mkdir(outputDir, { recursive: true });

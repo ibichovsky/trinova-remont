@@ -5,5 +5,5 @@ export const seo = {
   openGraphTitle: "TRINOVA — создаём пространство для жизни",
   openGraphDescription:
     "Комплексный ремонт квартир в Москве и Химках от white box до полностью готового жилья.",
-  fallbackOrigin: "https://trinova-remont.bichugan.chatgpt.site",
+  fallbackOrigin: "https://trinova-remont.pages.dev",
 } as const;
