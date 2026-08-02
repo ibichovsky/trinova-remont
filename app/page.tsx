@@ -5,7 +5,7 @@ import { MotionOrchestrator } from "./MotionOrchestrator";
 import { RepairStory } from "./RepairStory";
 import { Logo } from "@/src/components/Logo";
 import { business } from "@/src/config/business";
-import { contacts, createWhatsAppLink } from "@/src/config/contacts";
+import { contacts } from "@/src/config/contacts";
 import { navigation } from "@/src/config/navigation";
 import { processSteps } from "@/src/config/process";
 import { pricingGroups, pricingSteps } from "@/src/config/pricing";
@@ -18,9 +18,6 @@ import {
   transformationSteps,
 } from "@/src/config/services";
 import { seo } from "@/src/config/seo";
-
-const estimateMessage =
-  "Здравствуйте! Хочу получить предварительную оценку комплексного ремонта квартиры.";
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -286,14 +283,14 @@ export default function Home() {
               оценка появляется после знакомства с объектом и задачами.
             </p>
             <div className="pricing__actions">
-              <a
-                className="button button--gold"
-                href={createWhatsAppLink(estimateMessage)}
-                target="_blank"
-                rel="noreferrer"
+              <button
+                className="button button--gold button--disabled"
+                type="button"
+                disabled
+                title="Онлайн-заявка скоро будет доступна"
               >
-                Получить предварительную оценку
-              </a>
+                Оставить заявку
+              </button>
               <a className="text-action" href={contacts.phoneHref}>
                 {contacts.phone}
               </a>
@@ -407,24 +404,16 @@ export default function Home() {
             работ и предложим следующие шаги.
           </p>
           <div className="final-cta__actions">
-            <a
-              className="button button--gold"
-              href={createWhatsAppLink(estimateMessage)}
-              target="_blank"
-              rel="noreferrer"
+            <button
+              className="button button--gold button--disabled"
+              type="button"
+              disabled
+              title="Онлайн-заявка скоро будет доступна"
             >
               Оставить заявку
-            </a>
+            </button>
             <a className="button button--glass" href={contacts.phoneHref}>
               Позвонить
-            </a>
-            <a
-              className="text-action"
-              href={createWhatsAppLink(estimateMessage)}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Написать в WhatsApp
             </a>
           </div>
         </div>
@@ -443,9 +432,6 @@ export default function Home() {
           <div className="footer__contact">
             <span>Связаться</span>
             <a href={contacts.phoneHref}>{contacts.phone}</a>
-            <a href={contacts.whatsapp} target="_blank" rel="noreferrer">
-              WhatsApp
-            </a>
           </div>
         </div>
         <div className="wrap footer__bottom">
@@ -457,13 +443,13 @@ export default function Home() {
 
       <div className="mobile-contact-bar" aria-label="Быстрые контакты">
         <a href={contacts.phoneHref}>Позвонить</a>
-        <a
-          href={createWhatsAppLink(estimateMessage)}
-          target="_blank"
-          rel="noreferrer"
+        <button
+          type="button"
+          disabled
+          title="Онлайн-заявка скоро будет доступна"
         >
-          WhatsApp
-        </a>
+          Оставить заявку
+        </button>
       </div>
     </main>
   );

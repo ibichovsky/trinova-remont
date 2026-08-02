@@ -3,11 +3,8 @@
 import { useEffect, useState } from "react";
 import { Logo } from "@/src/components/Logo";
 import { business } from "@/src/config/business";
-import { contacts, createWhatsAppLink } from "@/src/config/contacts";
+import { contacts } from "@/src/config/contacts";
 import { navigation } from "@/src/config/navigation";
-
-const estimateMessage =
-  "Здравствуйте! Хочу получить предварительную оценку комплексного ремонта квартиры.";
 
 export function HeroScene() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -91,13 +88,13 @@ export function HeroScene() {
             </nav>
             <div className="mobile-menu__contact">
               <a href={contacts.phoneHref}>{contacts.phone}</a>
-              <a
-                href={createWhatsAppLink(estimateMessage)}
-                target="_blank"
-                rel="noreferrer"
+              <button
+                type="button"
+                disabled
+                title="Онлайн-заявка скоро будет доступна"
               >
-                WhatsApp
-              </a>
+                Оставить заявку
+              </button>
             </div>
           </div>
         </div>
@@ -149,14 +146,14 @@ export function HeroScene() {
               <a className="button button--glass" href={contacts.phoneHref}>
                 Позвонить
               </a>
-              <a
-                className="text-action"
-                href={createWhatsAppLink(estimateMessage)}
-                target="_blank"
-                rel="noreferrer"
+              <button
+                className="text-action text-action--disabled"
+                type="button"
+                disabled
+                title="Онлайн-заявка скоро будет доступна"
               >
-                Написать в WhatsApp
-              </a>
+                Оставить заявку
+              </button>
             </div>
           </div>
         </div>

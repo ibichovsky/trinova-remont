@@ -445,6 +445,23 @@ main {
   background: var(--gold-light);
 }
 
+.button:disabled,
+.button--disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.button:disabled::before,
+.button--disabled::before {
+  display: none;
+}
+
+.button:disabled:hover,
+.button--disabled:hover {
+  background: var(--gold);
+  transform: none;
+}
+
 .button--glass {
   border-color: rgba(248, 245, 239, 0.32);
   background: rgba(255, 255, 255, 0.035);
@@ -484,6 +501,18 @@ main {
 
 .text-action:hover::after {
   transform: scaleX(1);
+}
+
+.text-action--disabled {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+
+.text-action--disabled:hover::after {
+  transform: scaleX(0.32);
 }
 
 /* Prelude */
@@ -2725,6 +2754,15 @@ main {
     font-size: 0.75rem;
   }
 
+  .mobile-menu__contact button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--gold-light);
+    cursor: not-allowed;
+    opacity: 0.58;
+  }
+
   .hero__content {
     grid-template-columns: 1fr 0.6fr;
   }
@@ -3382,21 +3420,28 @@ main {
     backdrop-filter: blur(18px);
   }
 
-  .mobile-contact-bar a {
+  .mobile-contact-bar a,
+  .mobile-contact-bar button {
     display: grid;
     place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
     font-size: 0.64rem;
     font-weight: 650;
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
 
-  .mobile-contact-bar a:first-child {
+  .mobile-contact-bar > :first-child {
     border-right: 1px solid rgba(255, 255, 255, 0.12);
   }
 
-  .mobile-contact-bar a:last-child {
+  .mobile-contact-bar > :last-child {
     color: var(--gold-light);
+    cursor: not-allowed;
+    opacity: 0.58;
   }
 }
 
