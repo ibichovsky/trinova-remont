@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { type MouseEvent, useEffect, useState } from "react";
 import { Logo } from "@/src/components/Logo";
 import { business } from "@/src/config/business";
 import { navigation } from "@/src/config/navigation";
@@ -18,13 +18,48 @@ export function HeroScene() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
+    if (!menuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
     };
   }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
+
+  const goToCost = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+
+    const costSection = document.getElementById("cost");
+    if (!costSection) return;
+
+    const scroll = () => {
+      const header = document.querySelector<HTMLElement>(".site-header");
+      const headerOffset = header?.offsetHeight ?? 0;
+      const top =
+        window.scrollY + costSection.getBoundingClientRect().top - headerOffset;
+      const root = document.documentElement;
+      const previousScrollBehavior = root.style.scrollBehavior;
+
+      root.style.scrollBehavior = "auto";
+      window.history.pushState(null, "", "#cost");
+      window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+      requestAnimationFrame(() => {
+        root.style.scrollBehavior = previousScrollBehavior;
+      });
+    };
+
+    if (menuOpen) {
+      setMenuOpen(false);
+      requestAnimationFrame(() => requestAnimationFrame(scroll));
+      return;
+    }
+
+    scroll();
+  };
 
   return (
     <>
@@ -43,7 +78,11 @@ export function HeroScene() {
 
           <nav className="desktop-nav" aria-label="Основная навигация">
             {navigation.map((item) => (
-              <a key={item.href} href={item.href}>
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={item.href === "#cost" ? goToCost : undefined}
+              >
                 {item.label}
               </a>
             ))}
@@ -77,7 +116,11 @@ export function HeroScene() {
             </div>
             <nav aria-label="Мобильная навигация">
               {navigation.map((item, index) => (
-                <a key={item.href} href={item.href} onClick={closeMenu}>
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={item.href === "#cost" ? goToCost : closeMenu}
+                >
                   <span>0{index + 1}</span>
                   {item.label}
                 </a>
@@ -132,7 +175,11 @@ export function HeroScene() {
               котором можно расставлять личные вещи и заезжать жить.
             </p>
             <div className="hero__actions">
-              <a className="button button--gold" href="#cost">
+              <a
+                className="button button--gold"
+                href="#cost"
+                onClick={goToCost}
+              >
                 Рассчитать стоимость
               </a>
               <LeadFormButton className="button button--glass">
