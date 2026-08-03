@@ -43,7 +43,7 @@ export const storyStages = [
   {
     number: "02",
     kicker: "Пол",
-    frame: "/images/cycle-envelope-v2.webp",
+    frame: "/images/cycle-stage-02-floor-v3.webp",
     focus: "floor",
     visualTitle: "Покрытие и примыкания",
     materials: ["Матовый дуб", "Порог в один уровень", "Чистый периметр"],
@@ -53,7 +53,7 @@ export const storyStages = [
   {
     number: "03",
     kicker: "Стены",
-    frame: "/images/cycle-envelope-v2.webp",
+    frame: "/images/cycle-stage-03-walls-v3.webp",
     focus: "walls",
     visualTitle: "Готовые плоскости",
     materials: ["Минеральная краска", "Тёплый белый", "Теневая линия"],
@@ -73,7 +73,7 @@ export const storyStages = [
   {
     number: "05",
     kicker: "Сантехника",
-    frame: "/images/cycle-utilities-v2.webp",
+    frame: "/images/cycle-stage-05-plumbing-v3.webp",
     focus: "bathroom",
     visualTitle: "Готовая ванная зона",
     materials: ["Керамогранит", "Стекло", "Проверенные соединения"],
@@ -93,7 +93,7 @@ export const storyStages = [
   {
     number: "07",
     kicker: "Хранение",
-    frame: "/images/cycle-ready-v3.webp",
+    frame: "/images/cycle-stage-07-storage-v3.webp",
     focus: "storage",
     visualTitle: "Встроенное хранение",
     materials: ["Полная высота", "Ровные зазоры", "Спокойная фактура"],
@@ -103,7 +103,7 @@ export const storyStages = [
   {
     number: "08",
     kicker: "Техника",
-    frame: "/images/cycle-ready-v3.webp",
+    frame: "/images/cycle-stage-08-appliances-v3.webp",
     focus: "appliances",
     visualTitle: "Техника на своих местах",
     materials: ["Духовой шкаф", "Варочная панель", "Проверка подключения"],

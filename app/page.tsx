@@ -3,9 +3,9 @@
 import { HeroScene } from "./HeroScene";
 import { MotionOrchestrator } from "./MotionOrchestrator";
 import { RepairStory } from "./RepairStory";
+import { LeadFormButton, LeadFormModal } from "./LeadFormModal";
 import { Logo } from "@/src/components/Logo";
 import { business } from "@/src/config/business";
-import { contacts } from "@/src/config/contacts";
 import { navigation } from "@/src/config/navigation";
 import { processSteps } from "@/src/config/process";
 import { pricingGroups, pricingSteps } from "@/src/config/pricing";
@@ -25,7 +25,6 @@ const structuredData = {
   name: business.name,
   description: seo.description,
   url: seo.fallbackOrigin,
-  telephone: contacts.phone,
   areaServed: [
     {
       "@type": "City",
@@ -57,6 +56,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <MotionOrchestrator />
+      <LeadFormModal />
       <HeroScene />
 
       <section className="transformation" aria-labelledby="transformation-title">
@@ -203,7 +203,7 @@ export default function Home() {
               Материалы и комплектация
             </p>
             <h2 id="materials-title">
-              Красиво — не значит переплачивать
+              Красиво — не значит дорого
             </h2>
             <p>
               Помогаем подобрать материалы и мебель, предлагаем решения под
@@ -283,17 +283,9 @@ export default function Home() {
               оценка появляется после знакомства с объектом и задачами.
             </p>
             <div className="pricing__actions">
-              <button
-                className="button button--gold button--disabled"
-                type="button"
-                disabled
-                title="Онлайн-заявка скоро будет доступна"
-              >
+              <LeadFormButton className="button button--gold">
                 Оставить заявку
-              </button>
-              <a className="text-action" href={contacts.phoneHref}>
-                {contacts.phone}
-              </a>
+              </LeadFormButton>
             </div>
           </div>
 
@@ -404,17 +396,9 @@ export default function Home() {
             работ и предложим следующие шаги.
           </p>
           <div className="final-cta__actions">
-            <button
-              className="button button--gold button--disabled"
-              type="button"
-              disabled
-              title="Онлайн-заявка скоро будет доступна"
-            >
+            <LeadFormButton className="button button--gold">
               Оставить заявку
-            </button>
-            <a className="button button--glass" href={contacts.phoneHref}>
-              Позвонить
-            </a>
+            </LeadFormButton>
           </div>
         </div>
       </section>
@@ -431,7 +415,7 @@ export default function Home() {
           </nav>
           <div className="footer__contact">
             <span>Связаться</span>
-            <a href={contacts.phoneHref}>{contacts.phone}</a>
+            <LeadFormButton>Оставить заявку</LeadFormButton>
           </div>
         </div>
         <div className="wrap footer__bottom">
@@ -441,15 +425,10 @@ export default function Home() {
         </div>
       </footer>
 
-      <div className="mobile-contact-bar" aria-label="Быстрые контакты">
-        <a href={contacts.phoneHref}>Позвонить</a>
-        <button
-          type="button"
-          disabled
-          title="Онлайн-заявка скоро будет доступна"
-        >
+      <div className="mobile-contact-bar" aria-label="Оставить заявку">
+        <LeadFormButton>
           Оставить заявку
-        </button>
+        </LeadFormButton>
       </div>
     </main>
   );

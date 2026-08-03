@@ -383,6 +383,10 @@
   display: none;
 }
 
+.mobileStoryNav {
+  display: none;
+}
+
 .disclaimer {
   position: absolute;
   z-index: 9;
@@ -431,7 +435,7 @@
   .intro {
     position: static;
     width: min(calc(100% - 48px), 720px);
-    margin: 0 auto 70px;
+    margin: 0 auto 34px;
     opacity: 1;
   }
 
@@ -441,31 +445,51 @@
   }
 
   .steps {
-    display: grid;
-    gap: 74px;
-    margin: 0 auto;
-    padding: 0;
+    display: flex;
+    width: 100%;
+    max-width: none;
+    gap: 16px;
+    margin: 0;
+    padding: 0 max(24px, calc((100vw - 720px) / 2));
+    overflow-x: auto;
+    scroll-padding-inline: 24px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-inline: contain;
     pointer-events: auto;
+  }
+
+  .steps::-webkit-scrollbar {
+    display: none;
   }
 
   .step,
   .stepActive {
-    width: 100%;
+    width: auto;
     min-height: 0;
+    flex: 0 0 min(78vw, 470px);
     grid-template-columns: 40px 1fr;
-    padding: 0;
+    gap: 12px;
+    padding: 0 18px 26px;
+    border: 1px solid rgba(231, 189, 126, 0.16);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 48%),
+      rgba(14, 14, 16, 0.86);
     opacity: 1;
     transform: none;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
   }
 
   .mobileMedia {
     position: relative;
     display: block;
-    height: clamp(320px, 62vw, 560px);
+    height: auto;
+    aspect-ratio: 4 / 3;
     grid-column: 1 / -1;
-    margin-bottom: 22px;
+    margin: 0 -18px 22px;
     overflow: hidden;
-    border: 1px solid rgba(231, 189, 126, 0.18);
+    border-bottom: 1px solid rgba(231, 189, 126, 0.18);
     background: #111113;
   }
 
@@ -500,8 +524,52 @@
   }
 
   .stepCopy ul {
+    display: flex;
     justify-content: flex-start;
     margin-top: 20px;
+  }
+
+  .mobileStoryNav {
+    display: grid;
+    width: min(calc(100% - 48px), 720px);
+    grid-template-columns: 42px auto 1fr 42px;
+    gap: 13px;
+    align-items: center;
+    margin: 0 auto 20px;
+    color: #aaa39a;
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+  }
+
+  .mobileStoryNav button {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid rgba(231, 189, 126, 0.24);
+    background: rgba(255, 255, 255, 0.025);
+    color: #e7bd7e;
+    cursor: pointer;
+  }
+
+  .mobileStoryNav button:disabled {
+    cursor: default;
+    opacity: 0.28;
+  }
+
+  .mobileStoryNav > i {
+    position: relative;
+    height: 1px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.13);
+  }
+
+  .mobileStoryNav > i b {
+    position: absolute;
+    inset: 0 auto 0 0;
+    height: 1px;
+    background: #e7bd7e;
+    transition: width 420ms ease;
   }
 
   .disclaimer {
@@ -519,7 +587,7 @@
 
   .intro {
     width: calc(100% - 32px);
-    margin-bottom: 54px;
+    margin-bottom: 30px;
   }
 
   .intro h2 {
@@ -532,19 +600,24 @@
   }
 
   .steps {
-    width: calc(100% - 32px);
-    gap: 58px;
+    width: 100%;
+    gap: 12px;
+    padding-inline: 16px;
+    scroll-padding-inline: 16px;
   }
 
   .step,
   .stepActive {
+    flex-basis: calc(100vw - 44px);
     grid-template-columns: 31px 1fr;
     gap: 10px;
+    padding: 0 16px 23px;
   }
 
   .mobileMedia {
-    height: min(78vw, 390px);
-    margin-bottom: 18px;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    margin: 0 -16px 18px;
   }
 
   .stepCopy h3 {
@@ -564,6 +637,17 @@
     width: calc(100% - 32px);
     margin-top: 54px;
   }
+
+  .mobileStoryNav {
+    width: calc(100% - 32px);
+    grid-template-columns: 38px auto 1fr 38px;
+    gap: 10px;
+  }
+
+  .mobileStoryNav button {
+    width: 38px;
+    height: 38px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -580,6 +664,10 @@
 
   .sticky::before,
   .scene {
+    display: none;
+  }
+
+  .mobileStoryNav {
     display: none;
   }
 

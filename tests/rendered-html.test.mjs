@@ -34,6 +34,8 @@ test("renders the TRINOVA landing page and production metadata", async () => {
   assert.match(html, /Полный цикл ремонта/);
   assert.match(html, /Одна команда/);
   assert.match(html, /application\/ld\+json/);
+  assert.match(html, /Оставить заявку/);
+  assert.doesNotMatch(html, /WhatsApp|wa\.me|tel:\+79093791214|\+7 909 379-12-14/i);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape/i);
 });
 
@@ -42,5 +44,10 @@ test("keeps required public assets in the production bundle", async () => {
     access(new URL("../dist/client/og.png", import.meta.url)),
     access(new URL("../dist/client/favicon.svg", import.meta.url)),
     access(new URL("../dist/client/logo-trinova.svg", import.meta.url)),
+    access(new URL("../dist/client/images/cycle-stage-02-floor-v3.webp", import.meta.url)),
+    access(new URL("../dist/client/images/cycle-stage-03-walls-v3.webp", import.meta.url)),
+    access(new URL("../dist/client/images/cycle-stage-05-plumbing-v3.webp", import.meta.url)),
+    access(new URL("../dist/client/images/cycle-stage-07-storage-v3.webp", import.meta.url)),
+    access(new URL("../dist/client/images/cycle-stage-08-appliances-v3.webp", import.meta.url)),
   ]);
 });

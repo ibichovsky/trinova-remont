@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import { Logo } from "@/src/components/Logo";
 import { business } from "@/src/config/business";
-import { contacts } from "@/src/config/contacts";
 import { navigation } from "@/src/config/navigation";
+import { LeadFormButton } from "./LeadFormModal";
 
 export function HeroScene() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -50,12 +50,9 @@ export function HeroScene() {
           </nav>
 
           <div className="header-actions">
-            <a className="header-phone" href={contacts.phoneHref}>
-              {contacts.phone}
-            </a>
-            <a className="header-cta" href="#cost">
+            <LeadFormButton className="header-cta">
               Обсудить квартиру
-            </a>
+            </LeadFormButton>
           </div>
 
           <button
@@ -87,14 +84,9 @@ export function HeroScene() {
               ))}
             </nav>
             <div className="mobile-menu__contact">
-              <a href={contacts.phoneHref}>{contacts.phone}</a>
-              <button
-                type="button"
-                disabled
-                title="Онлайн-заявка скоро будет доступна"
-              >
+              <LeadFormButton onOpen={closeMenu}>
                 Оставить заявку
-              </button>
+              </LeadFormButton>
             </div>
           </div>
         </div>
@@ -143,17 +135,9 @@ export function HeroScene() {
               <a className="button button--gold" href="#cost">
                 Рассчитать стоимость
               </a>
-              <a className="button button--glass" href={contacts.phoneHref}>
-                Позвонить
-              </a>
-              <button
-                className="text-action text-action--disabled"
-                type="button"
-                disabled
-                title="Онлайн-заявка скоро будет доступна"
-              >
+              <LeadFormButton className="button button--glass">
                 Оставить заявку
-              </button>
+              </LeadFormButton>
             </div>
           </div>
         </div>

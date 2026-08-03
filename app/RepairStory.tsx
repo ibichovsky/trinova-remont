@@ -12,6 +12,7 @@ function clamp(value: number, min: number, max: number) {
 
 export function RepairStory() {
   const sectionRef = useRef<HTMLElement>(null);
+  const stepsTrackRef = useRef<HTMLOListElement>(null);
   const stepRefs = useRef<Array<HTMLLIElement | null>>([]);
   const activeStageRef = useRef(0);
   const [activeStage, setActiveStage] = useState(0);
@@ -92,6 +93,68 @@ export function RepairStory() {
     };
   }, []);
 
+  useEffect(() => {
+    const track = stepsTrackRef.current;
+    if (!track) return;
+
+    const mobileMode = window.matchMedia("(max-width: 900px)");
+    let frame = 0;
+
+    const updateMobileStage = () => {
+      if (!mobileMode.matches || frame) return;
+
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const center = track.scrollLeft + track.clientWidth / 2;
+        let nextStage = 0;
+        let closestDistance = Number.POSITIVE_INFINITY;
+
+        stepRefs.current.forEach((step, index) => {
+          if (!step) return;
+          const stepCenter = step.offsetLeft + step.offsetWidth / 2;
+          const distance = Math.abs(stepCenter - center);
+          if (distance < closestDistance) {
+            closestDistance = distance;
+            nextStage = index;
+          }
+        });
+
+        if (nextStage !== activeStageRef.current) {
+          activeStageRef.current = nextStage;
+          setActiveStage(nextStage);
+        }
+      });
+    };
+
+    track.addEventListener("scroll", updateMobileStage, { passive: true });
+    window.addEventListener("resize", updateMobileStage, { passive: true });
+    updateMobileStage();
+
+    return () => {
+      cancelAnimationFrame(frame);
+      track.removeEventListener("scroll", updateMobileStage);
+      window.removeEventListener("resize", updateMobileStage);
+    };
+  }, []);
+
+  const moveMobileStory = (direction: -1 | 1) => {
+    const track = stepsTrackRef.current;
+    if (!track) return;
+
+    const nextStage = clamp(
+      activeStageRef.current + direction,
+      0,
+      storyStages.length - 1,
+    );
+    const step = stepRefs.current[nextStage];
+    if (!step) return;
+
+    track.scrollTo({
+      left: Math.max(0, step.offsetLeft - 16),
+      behavior: "smooth",
+    });
+  };
+
   return (
     <section className={styles.root} id="cycle" ref={sectionRef}>
       <div className={styles.sticky}>
@@ -154,7 +217,37 @@ export function RepairStory() {
         </div>
       </div>
 
-      <ol className={`${styles.steps} wrap`}>
+      <div className={styles.mobileStoryNav} aria-label="Навигация по этапам">
+        <button
+          type="button"
+          aria-label="Предыдущий этап"
+          disabled={activeStage === 0}
+          onClick={() => moveMobileStory(-1)}
+        >
+          ←
+        </button>
+        <span>
+          {String(activeStage + 1).padStart(2, "0")} /{" "}
+          {String(storyStages.length).padStart(2, "0")}
+        </span>
+        <i>
+          <b
+            style={{
+              width: `${((activeStage + 1) / storyStages.length) * 100}%`,
+            }}
+          />
+        </i>
+        <button
+          type="button"
+          aria-label="Следующий этап"
+          disabled={activeStage === storyStages.length - 1}
+          onClick={() => moveMobileStory(1)}
+        >
+          →
+        </button>
+      </div>
+
+      <ol className={`${styles.steps} wrap`} ref={stepsTrackRef}>
         {storyStages.map((stage, index) => (
           <li
             className={`${styles.step} ${
