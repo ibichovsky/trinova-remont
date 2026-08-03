@@ -1,4 +1,5 @@
 type Env = {
+  TELEGRAM_BOT_TOKEN_ACTIVE?: string;
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
 };
@@ -83,7 +84,9 @@ export async function onRequestPost({ env, request }: PagesContext) {
   }
   if (consent !== "yes") return json("Подтвердите согласие на обработку данных.", 400);
 
-  if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) {
+  const botToken = env.TELEGRAM_BOT_TOKEN_ACTIVE || env.TELEGRAM_BOT_TOKEN;
+
+  if (!botToken || !env.TELEGRAM_CHAT_ID) {
     return json("Форма временно недоступна. Попробуйте немного позже.", 503);
   }
 
@@ -103,7 +106,7 @@ export async function onRequestPost({ env, request }: PagesContext) {
 
   try {
     telegramResponse = await fetch(
-      `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`,
+      `https://api.telegram.org/bot${botToken}/sendMessage`,
       {
         method: "POST",
         headers: { "content-type": "application/json" },
